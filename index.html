@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Honest Tools Co — Calm apps. Honest ads.</title>
+  <meta name="description" content="Honest Tools Co is an indie Android studio from India. Calm apps and games, light ads, and a one-time way to remove them.">
+  <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1916" media="(prefers-color-scheme: dark)">
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --bg-deep: #efe6d6;
+      --paper: #fffdf8;
+      --ink: #2a241e;
+      --muted: #5e564c;
+      --line: #e4d8c4;
+      --accent: #2f5d4a;
+      --accent-ink: #f7f3ea;
+      --soft: #e7f0ea;
+      --shadow: 0 1px 0 rgba(42, 36, 30, 0.04), 0 12px 32px rgba(82, 58, 28, 0.06);
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1916;
+        --bg-deep: #161310;
+        --paper: #26221e;
+        --ink: #f4ede4;
+        --muted: #c4b6a6;
+        --line: #3c342c;
+        --accent: #8fceae;
+        --accent-ink: #14241c;
+        --soft: #24302a;
+        --shadow: 0 1px 0 rgba(255, 248, 236, 0.03), 0 12px 32px rgba(0, 0, 0, 0.28);
+        color-scheme: dark;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(1200px 480px at 90% -10%, rgba(196, 140, 74, 0.14), transparent 60%),
+        radial-gradient(900px 420px at -10% 20%, rgba(47, 93, 74, 0.1), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); }
+
+    a:focus-visible,
+    .button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 0.5rem 0.8rem;
+      border-radius: 8px;
+      z-index: 10;
+    }
+
+    .skip:focus { top: 1rem; }
+
+    .wrap {
+      width: min(1040px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 1.25rem 0 0.5rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.1rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .kicker {
+      margin: 0 0 0.75rem;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 650;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 6vw, 4.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      font-weight: 650;
+      max-width: 12ch;
+    }
+
+    .lede {
+      margin: 1.25rem 0 0;
+      max-width: 38rem;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    section { padding: 1.25rem 0 2.5rem; }
+
+    h2 {
+      margin: 0 0 1.25rem;
+      font-size: 1.55rem;
+      letter-spacing: -0.03em;
+      font-weight: 650;
+    }
+
+    .apps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.25rem 1.25rem 1.15rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-height: 100%;
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--soft);
+      display: grid;
+      place-items: center;
+      margin-bottom: 0.55rem;
+    }
+
+    .mark svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.7; }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      margin: 0 0 0.85rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .button {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .button:hover { filter: brightness(1.06); }
+
+    .soon {
+      align-self: flex-start;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.88rem;
+    }
+
+    .promise {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 1.5rem 1.4rem 1.3rem;
+      box-shadow: var(--shadow);
+    }
+
+    .promise ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .promise li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.7rem;
+      align-items: start;
+    }
+
+    .dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      margin-top: 0.5rem;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .contact p { margin: 0; color: var(--muted); }
+
+    .contact a { font-weight: 600; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 1rem;
+      padding: 1.4rem 0 2rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+
+    footer a { color: var(--muted); }
+
+    @media (max-width: 720px) {
+      .hero { padding-top: 2.2rem; }
+      .apps { grid-template-columns: 1fr; }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+      }
+      .nav-links { flex-wrap: wrap; gap: 0.35rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">Honest Tools Co</a>
+      <ul class="nav-links">
+        <li><a href="#apps">Apps</a></li>
+        <li><a href="#promise">Promise</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="/privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap hero">
+      <p class="kicker">Indie Android studio · India</p>
+      <h1>Calm apps. Honest ads.</h1>
+      <p class="lede">We make small, quiet Android apps and games. Screens stay uncluttered, ads stay light, and you can turn them off for good.</p>
+    </div>
+
+    <section id="apps">
+      <div class="wrap">
+        <h2>Apps</h2>
+        <div class="apps">
+          <article class="card">
+            <div class="mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16M8 4v16M16 4v16M4 8h16M4 16h16"/></svg>
+            </div>
+            <h3>Sudoku Calm: Daily Puzzles</h3>
+            <p>A daily sudoku that stays out of the way.</p>
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.honesttools.sudoku">Google Play</a>
+          </article>
+
+          <article class="card">
+            <div class="mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></svg>
+            </div>
+            <h3>ScanSure: Safe QR &amp; UPI Scan</h3>
+            <p>Look at a QR or UPI code before you trust it.</p>
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.honesttools.scansure">Google Play</a>
+          </article>
+
+          <article class="card">
+            <div class="mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="1.6"/><path d="M12 8l2.2 3L12 14l-2.2-3z" style="fill:currentColor;stroke:none"/></svg>
+            </div>
+            <h3>Solitaire Calm: Klondike</h3>
+            <p>Classic Klondike, played at your own pace.</p>
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.honesttools.solitaire">Google Play</a>
+          </article>
+
+          <article class="card">
+            <div class="mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="7" width="5.5" height="10" rx="1.2"/><rect x="9.25" y="7" width="5.5" height="10" rx="1.2"/><rect x="15.5" y="7" width="5.5" height="10" rx="1.2"/></svg>
+            </div>
+            <h3>Calm Words: Word Connect Game</h3>
+            <p>A word-connect game, still in the works.</p>
+            <span class="soon">Coming soon</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="promise">
+      <div class="wrap">
+        <h2>Our promise</h2>
+        <div class="promise">
+          <ul>
+            <li><span class="dot" aria-hidden="true"></span><span>No app-open ads.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>No ads mid-play.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Light ads, kept out of the way.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>One-time ₹100 remove-ads.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Works offline.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>Write to us at <a href="mailto:indiamakethings@gmail.com">indiamakethings@gmail.com</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer>
+      <span>© 2026 Honest Tools Co</span>
+      <a href="/privacy.html">Privacy</a>
+    </footer>
+  </div>
+</body>
+</html>

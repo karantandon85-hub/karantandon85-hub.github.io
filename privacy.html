@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — Honest Tools Co</title>
+  <meta name="description" content="How Honest Tools Co apps handle ads, purchases, and on-device game progress.">
+  <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1916" media="(prefers-color-scheme: dark)">
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --paper: #fffdf8;
+      --ink: #2a241e;
+      --muted: #5e564c;
+      --line: #e4d8c4;
+      --accent: #2f5d4a;
+      --shadow: 0 1px 0 rgba(42, 36, 30, 0.04), 0 12px 32px rgba(82, 58, 28, 0.06);
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1916;
+        --paper: #26221e;
+        --ink: #f4ede4;
+        --muted: #c4b6a6;
+        --line: #3c342c;
+        --accent: #8fceae;
+        --shadow: 0 1px 0 rgba(255, 248, 236, 0.03), 0 12px 32px rgba(0, 0, 0, 0.28);
+        color-scheme: dark;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 420px at -10% 0%, rgba(47, 93, 74, 0.1), transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+
+    a { color: var(--accent); }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(760px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    header { padding: 1.25rem 0 0.25rem; }
+
+    .brand {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    main { padding: 2rem 0 2.5rem; }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      font-weight: 650;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.25rem 1.3rem 0.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    p { color: var(--muted); }
+
+    .panel p { margin-top: 0; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.4rem 0 2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/">Honest Tools Co</a>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <h1>Privacy</h1>
+      <div class="panel">
+        <p>Honest Tools Co makes Android apps and games. We do not ask you to create an account, and we do not collect a personal profile.</p>
+        <p>Game progress, scores, and settings stay on your device.</p>
+        <p>Some apps show advertising through Google AdMob. Where the law requires a choice, Google’s User Messaging Platform (UMP) asks for your consent before ads that use that consent are shown.</p>
+        <p>The one-time remove-ads purchase is handled by Google Play Billing. Google processes the payment. We do not receive or store your card details.</p>
+        <p>Questions: <a href="mailto:indiamakethings@gmail.com">indiamakethings@gmail.com</a>.</p>
+      </div>
+    </div>
+  </main>
+  <div class="wrap">
+    <footer>© 2026 Honest Tools Co</footer>
+  </div>
+</body>
+</html>
