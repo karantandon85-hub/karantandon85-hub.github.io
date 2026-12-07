@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "version": 1,
+  "updated": "2026-12-07",
+  "apps": [
+    { "package": "com.honesttools.solitaire", "name": "Solitaire Calm", "tagline": "Classic Klondike", "live": true, "order": 10 },
+    { "package": "com.honesttools.sudoku", "name": "Sudoku Calm", "tagline": "Daily puzzles", "live": true, "order": 20 },
+    { "package": "com.honesttools.scansure", "name": "ScanSure", "tagline": "Safe QR & UPI scan", "live": true, "order": 30 },
+    { "package": "com.honesttools.spidersolitaire", "name": "Spider Solitaire Calm", "tagline": "1, 2 or 4 suits", "live": false, "order": 40 },
+    { "package": "com.honesttools.wordcalm", "name": "Calm Words", "tagline": "Word connect", "live": false, "order": 50 },
+    { "package": "com.honesttools.mahjongcalm", "name": "Mahjong Calm", "tagline": "Solitaire tiles", "live": false, "order": 60 },
+    { "package": "com.honesttools.dailyplanner", "name": "Calm Daily Planner", "tagline": "Tasks & habits", "live": false, "order": 70 },
+    { "package": "com.honesttools.blockpuzzle", "name": "Block Puzzle Calm", "tagline": "Fair block puzzle", "live": false, "order": 80 },
+    { "package": "com.honesttools.colorcalm", "name": "Color Calm", "tagline": "Paint by number", "live": false, "order": 90 },
+    { "package": "com.honesttools.jigsawcalm", "name": "Jigsaw Calm", "tagline": "Puzzle paintings", "live": false, "order": 100 },
+    { "package": "com.honesttools.nonogram", "name": "Nonogram Calm", "tagline": "Picross puzzles", "live": false, "order": 110 }
+  ]
+}
